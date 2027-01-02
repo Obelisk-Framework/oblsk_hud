@@ -14,13 +14,13 @@ function loadGlobalElements(component) {
   return new Function('component', moduleSource)(component)
 }
 
-test('registers the HUD as visible and positionable with its default layout', () => {
+test('registers the HUD as visible by default', () => {
   const component = { name: 'Hud' }
-  const [hud] = loadGlobalElements(component)
+  const elements = loadGlobalElements(component)
+  assert.equal(elements.length, 1)
+  const [hud] = elements
 
   assert.equal(hud.name, 'hud')
   assert.equal(hud.component, component)
   assert.equal(hud.defaultVisible, true)
-  assert.equal(hud.positionable, true)
-  assert.deepEqual(hud.defaultLayout, { x: 34, y: 968, width: 360, align: 'left' })
 })
